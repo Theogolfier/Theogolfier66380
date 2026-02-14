@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaStudio - Création Photo & Vidéo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📸 MediaStudio</h1>
+            <p>Créez et éditez vos photos et vidéos facilement</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="photos">📷 Photos</button>
+            <button class="tab-btn" data-tab="videos">🎥 Vidéos</button>
+            <button class="tab-btn" data-tab="gallery">🎨 Galerie</button>
+        </nav>
+
+        <!-- Section Photos -->
+        <section id="photos" class="tab-content active">
+            <h2>Capture & Édition Photos</h2>
+            <div class="controls">
+                <button id="captureBtn" class="btn btn-primary">📷 Capturer une Photo</button>
+                <button id="uploadPhotoBtn" class="btn btn-secondary">📁 Charger une Photo</button>
+                <input type="file" id="photoInput" accept="image/*" style="display:none;">
+            </div>
+            
+            <div class="editor-area">
+                <div class="preview">
+                    <video id="preview" width="400" height="300" style="display:none; background: #000;"></video>
+                    <canvas id="photoCanvas" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="tools">
+                    <h3>Outils d'édition</h3>
+                    <div class="tool-group">
+                        <label>
+                            Luminosité:
+                            <input type="range" id="brightness" min="0" max="200" value="100">
+                            <span id="brightnessValue">100%</span>
+                        </label>
+                    </div>
+                    <div class="tool-group">
+                        <label>
+                            Contraste:
+                            <input type="range" id="contrast" min="0" max="200" value="100">
+                            <span id="contrastValue">100%</span>
+                        </label>
+                    </div>
+                    <div class="tool-group">
+                        <label>
+                            Saturation:
+                            <input type="range" id="saturation" min="0" max="200" value="100">
+                            <span id="saturationValue">100%</span>
+                        </label>
+                    </div>
+                    <div class="tool-group">
+                        <label>
+                            Flou:
+                            <input type="range" id="blur" min="0" max="20" value="0">
+                            <span id="blurValue">0px</span>
+                        </label>
+                    </div>
+                    <button id="resetPhoto" class="btn btn-secondary">↺ Réinitialiser</button>
+                    <button id="downloadPhoto" class="btn btn-success">⬇️ Télécharger</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Vidéos -->
+        <section id="videos" class="tab-content">
+            <h2>Création & Édition Vidéos</h2>
+            <div class="controls">
+                <button id="recordBtn" class="btn btn-primary" style="background: #e74c3c;">🔴 Commencer l'enregistrement</button>
+                <button id="stopBtn" class="btn btn-danger" style="display:none;">⏹️ Arrêter</button>
+                <button id="uploadVideoBtn" class="btn btn-secondary">📁 Charger une Vidéo</button>
+                <input type="file" id="videoInput" accept="video/*" style="display:none;">
+            </div>
+
+            <div class="editor-area">
+                <div class="preview">
+                    <video id="videoPreview" width="400" height="300" controls style="background: #000;"></video>
+                </div>
+
+                <div class="tools">
+                    <h3>Outils Vidéo</h3>
+                    <div class="tool-group">
+                        <label>
+                            Volume:
+                            <input type="range" id="volume" min="0" max="100" value="100">
+                            <span id="volumeValue">100%</span>
+                        </label>
+                    </div>
+                    <div class="tool-group">
+                        <label>
+                            Vitesse de lecture:
+                            <select id="playbackSpeed">
+                                <option value="0.5">0.5x</option>
+                                <option value="1" selected>1x (Normal)</option>
+                                <option value="1.5">1.5x</option>
+                                <option value="2">2x</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button id="downloadVideo" class="btn btn-success" style="display:none;">⬇️ Télécharger</button>
+                </div>
+            </div>
+            <div id="recordingTime" style="display:none; text-align: center; margin-top: 20px;">
+                <p>Temps d'enregistrement: <strong id="timer">00:00</strong></p>
+            </div>
+        </section>
+
+        <!-- Section Galerie -->
+        <section id="gallery" class="tab-content">
+            <h2>Votre Galerie</h2>
+            <button id="clearGallery" class="btn btn-danger">🗑️ Effacer la galerie</button>
+            <div id="galleryGrid" class="gallery-grid">
+                <p style="text-align: center; color: #999;">Aucun média pour le moment</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 MediaStudio - Créez sans limites!</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
